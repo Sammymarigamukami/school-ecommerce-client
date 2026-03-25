@@ -19,6 +19,8 @@ import AddProduct from './pages/seller/AddProduct';
 import Order from './pages/seller/Order';
 import ProductList from './pages/seller/ProductList';
 import Checkout from './pages/Checkout';
+import Contact from './pages/Contact';
+
 
 const App = () => {
   const isSellerPath = useLocation().pathname.includes("seller");
@@ -43,8 +45,13 @@ const App = () => {
           <Route path='/seller' element={isSeller ? <SellerLayout /> : <SellerLogin />}>
             <Route index element={<AddProduct />} />
              <Route path="product-list" element={<ProductList />} />
-             <Route path="orders" element={<Order />} /> 
+             <Route path="orders" element={<Order />} />
           </Route>
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/faqs" element={<div>FAQs Page</div>} />
+          <Route path="/delivery" element={<div>Delivery Information Page</div>} />
+          <Route path="/returns" element={<div>Return Policy Page</div>} />
+          <Route path="/payment" element={<div>Payment Methods Page</div>} />
         </Routes>
       </div>
 

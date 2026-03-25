@@ -123,10 +123,10 @@ const Navbar = () => {
         {/* Mobile Menu */}
         {open && (
           <div className="sm:hidden absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex flex-col items-start gap-2 px-5 text-sm z-50">
-            <NavLink to="/" onClick={() => setOpen(false)}>Home</NavLink>
-            <NavLink to="/products" onClick={() => setOpen(false)}>All Products</NavLink>
-            <NavLink to="/my-orders" onClick={() => setOpen(false)}>My Orders</NavLink>
-            <NavLink to="/contact" onClick={() => setOpen(false)}>Contact</NavLink>
+            <NavLink to="/" onClick={() => setOpen(false)} className="cursor-pointer">Home</NavLink>
+            <NavLink to="/products" onClick={() => setOpen(false)} className="cursor-pointer">All Products</NavLink>
+            <NavLink to="/my-orders" onClick={() => setOpen(false)}className="cursor-pointer">My Orders</NavLink>
+            <NavLink to="/contact" onClick={() => setOpen(false)}className="cursor-pointer">Contact</NavLink>
 
             {!user ? (
               <button
@@ -134,8 +134,9 @@ const Navbar = () => {
                   setShowUserLogin(true); 
                   setOpen(false)}
                 }
-                className="px-8 py-2 bg-primary text-white rounded-full mt-2"
-              >
+                className="px-8 py-2 bg-primary text-white rounded-full mt-2 cursor-pointer"
+                style={{ WebkitTapHighlightColor: "transparent" }}
+              > 
                 Login
               </button>
             ) : (
@@ -145,7 +146,8 @@ const Navbar = () => {
                     navigate("my-orders");
                     setOpen(false);
                   }}
-                  className="p-2 hover:bg-primary/10 text-left"
+                  className="p-2 hover:bg-primary/10 text-left cursor-pointer"
+                  style={{ WebkitTapHighlightColor: "transparent" }} // double safety
                 >
                   My Orders
                 </button>
@@ -154,7 +156,8 @@ const Navbar = () => {
                     logout();
                     setOpen(false);
                   }}
-                  className="p-2 hover:bg-primary/10 text-left"
+                  className="p-2 hover:bg-primary/10 text-left cursor-pointer"
+                  style={{ WebkitTapHighlightColor: "transparent" }}
                 >
                   Logout
                 </button>

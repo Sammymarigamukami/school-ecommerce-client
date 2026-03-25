@@ -45,6 +45,8 @@ button {
   background-color: #1a1a1a;
   cursor: pointer;
   transition: border-color 0.25s;
+  -webkit-tap-highlight-color: transparent; /* remove mobile highlight */
+  touch-action: manipulation; /* improves tap responsiveness */
 }
 button:hover {
   border-color: #646cff;
@@ -53,6 +55,18 @@ button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
+nav a,
+nav button,
+input,
+label,
+nav div,
+span 
+ {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
 
 @media (prefers-color-scheme: light) {
   :root {

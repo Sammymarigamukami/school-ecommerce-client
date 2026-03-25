@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from "react-router-dom";
 import { assets, footerLinks } from '../assets/assets';
 import logo from "../images/logo.jpg";
 
@@ -19,7 +20,7 @@ const Footer = () => {
                             <ul className="text-sm space-y-1">
                                 {section.links.map((link, i) => (
                                     <li key={i}>
-                                        <a href={link.url} className="hover:underline transition">{link.text}</a>
+                                        <Link to={link.url} className="hover:underline transition">{link.text}</Link>
                                     </li>
                                 ))}
                             </ul>
