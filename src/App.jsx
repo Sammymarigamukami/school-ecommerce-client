@@ -20,6 +20,8 @@ import Order from './pages/seller/Order';
 import ProductList from './pages/seller/ProductList';
 import Checkout from './pages/Checkout';
 import Contact from './pages/Contact';
+import Dashboard from './pages/seller/Dashboard';
+import Customers from './pages/seller/Customer';
 
 
 const App = () => {
@@ -43,7 +45,9 @@ const App = () => {
           <Route path='/add-address' element={<AddAddress/>} />
           <Route path='/my-orders' element={<MyOrders/>} />
           <Route path='/seller' element={isSeller ? <SellerLayout /> : <SellerLogin />}>
-            <Route index element={<AddProduct />} />
+             <Route index element={<Dashboard />} />
+             <Route path="add-product" element={<AddProduct />} />
+             <Route path="customers" element={<Customers />} />
              <Route path="product-list" element={<ProductList />} />
              <Route path="orders" element={<Order />} />
           </Route>
